@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Vishal Bookkeeping Services</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: #f5f5f7;
+      color: #111827;
+      line-height: 1.6;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+    }
+
+    .logo {
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      font-size: 1.1rem;
+    }
+
+    .logo span {
+      color: #2563eb;
+    }
+
+    .nav-links a {
+      margin-left: 18px;
+      text-decoration: none;
+      color: #4b5563;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover {
+      color: #111827;
+    }
+
+    .btn-primary {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: none;
+      background: #2563eb;
+      color: #fff;
+      font-size: 0.95rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-primary:hover {
+      background: #1d4ed8;
+    }
+
+    .hero {
+      padding: 56px 0 40px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: 2.4rem;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 span {
+      color: #2563eb;
+    }
+
+    .hero-sub {
+      color: #4b5563;
+      margin-bottom: 20px;
+      max-width: 480px;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      background: #e5f0ff;
+      color: #1d4ed8;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .hero-note {
+      font-size: 0.85rem;
+      color: #6b7280;
+    }
+
+    .hero-card {
+      background: #ffffff;
+      padding: 18px 18px 16px;
+      border-radius: 18px;
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.09);
+      border: 1px solid #e5e7eb;
+    }
+
+    .hero-card h3 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .hero-card p {
+      font-size: 0.9rem;
+      color: #4b5563;
+      margin-bottom: 10px;
+    }
+
+    .hero-card ul {
+      list-style: none;
+      font-size: 0.85rem;
+      color: #374151;
+    }
+
+    .hero-card li {
+      margin-bottom: 4px;
+    }
+
+    .hero-card li::before {
+      content: "• ";
+      color: #2563eb;
+    }
+
+    section {
+      padding: 40px 0;
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      margin-bottom: 6px;
+    }
+
+    .section-sub {
+      font-size: 0.95rem;
+      color: #6b7280;
+      margin-bottom: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #ffffff;
+      padding: 16px 16px 18px;
+      border-radius: 16px;
+      border: 1px solid #e5e7eb;
+      font-size: 0.92rem;
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .pill {
+      font-size: 0.75rem;
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #f3f4f6;
+      color: #4b5563;
+      margin-bottom: 6px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 24px;
+    }
+
+    .list-check {
+      list-style: none;
+      font-size: 0.9rem;
+      color: #374151;
+    }
+
+    .list-check li {
+      margin-bottom: 8px;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .list-check span.icon {
+      font-size: 1rem;
+      margin-top: 1px;
+    }
+
+    .contact-card {
+      background: #ffffff;
+      padding: 18px 18px 20px;
+      border-radius: 16px;
+      border: 1px solid #e5e7eb;
+      font-size: 0.9rem;
+    }
+
+    .contact-card p {
+      margin-bottom: 6px;
+    }
+
+    .contact-card strong {
+      font-weight: 600;
+    }
+
+    form {
+      display: grid;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    input, textarea {
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      font-size: 0.9rem;
+      width: 100%;
+    }
+
+    textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    footer {
+      padding: 18px 0 28px;
+      border-top: 1px solid #e5e7eb;
+      font-size: 0.8rem;
+      color: #6b7280;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    footer a {
+      color: #2563eb;
+      text-decoration: none;
+    }
+
+    @media (max-width: 850px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 32px;
+      }
+      .hero-card {
+        margin-top: -8px;
+      }
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="logo">VISHAL <span>BOOKKEEPING</span></div>
+      <div class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+        <a href="tel:+918076091126" class="btn-primary">Call Now</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="container hero" id="top">
+      <div>
+        <h1>Remote <span>Bookkeeping & Accounts</span> for AU / US / India</h1>
+        <p class="hero-sub">
+          I help small businesses keep clean books, stay compliant with GST / BAS / TDS,
+          and get clear monthly reports – so you can focus on running your business.
+        </p>
+
+        <div class="hero-badges">
+          <div class="badge">Xero Certified – Level 1 & 2</div>
+          <div class="badge">6+ Years Accounting Experience</div>
+          <div class="badge">Australian & Indian Compliance</div>
+        </div>
+
+        <div class="hero-cta">
+          <a href="#contact" class="btn-primary">Get a Free Consultation</a>
+          <span class="hero-note">Response within 24 hours over email / WhatsApp.</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="hero-card">
+          <h3>Quick Snapshot</h3>
+          <p>Based in Delhi, working remotely with clients in Australia, USA & India.</p>
+          <ul>
+            <li>Bookkeeping in Xero, QuickBooks, Zoho, Tally, Busy</li>
+            <li>Bank reconciliation & clean-up work</li>
+            <li>GST / BAS basics, TDS & return working</li>
+            <li>Payroll basics (STP Phase 2), Super basics</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+      <div class="container">
+        <h2 class="section-title">Services</h2>
+        <p class="section-sub">
+          End-to-end bookkeeping and compliance support for small and medium businesses.
+        </p>
+
+        <div class="grid-3">
+          <div class="card">
+            <span class="pill">Bookkeeping</span>
+            <h3>Daily / Weekly Accounting</h3>
+            <p>
+              Recording sales & expenses, posting journals, and keeping ledgers updated
+              so your books always stay accurate and audit-ready.
+            </p>
+          </div>
+
+          <div class="card">
+            <span class="pill">Reconciliation</span>
+            <h3>Bank & Ledger Reconciliation</h3>
+            <p>
+              Matching bank feeds, finding differences, fixing old entries, and preparing
+              clean trial balances for your CA / CPA.
+            </p>
+          </div>
+
+          <div class="card">
+            <span class="pill">Compliance</span>
+            <h3>GST / BAS / TDS Support</h3>
+            <p>
+              Working for your tax agent / CA with GST coding, BAS workings, TDS workings,
+              and basic payroll support (STP2, Super).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <div class="container two-col">
+        <div>
+          <h2 class="section-title">Experience & Tools</h2>
+          <p class="section-sub">
+            6+ years handling bookkeeping, reconciliations, and compliance work for multiple clients.
+          </p>
+
+          <ul class="list-check">
+            <li><span class="icon">✔</span> Xero, QuickBooks, Zoho Books, Tally, Busy</li>
+            <li><span class="icon">✔</span> Australian bookkeeping style – BAS basics, GST codes, PAYG basics</li>
+            <li><span class="icon">✔</span> AP/AR management, invoicing, bills & vendor reconciliation</li>
+            <li><span class="icon">✔</span> Month-end reporting – P&L, Balance Sheet, basic MIS</li>
+            <li><span class="icon">✔</span> Coordination with CAs / Tax Agents for return filing</li>
+          </ul>
+        </div>
+
+        <div class="contact-card" id="contact">
+          <h3>Contact Details</h3>
+          <p><strong>Name:</strong> Vishal – Accounts Assistant / Bookkeeper</p>
+          <p><strong>Location:</strong> Delhi, India (Remote worldwide)</p>
+          <p><strong>Mobile:</strong> <a href="tel:+918076091126">+91 80760 91126</a></p>
+          <p><strong>Email:</strong> <a href="mailto:kaushikvk26@gmail.com">kaushikvk26@gmail.com</a></p>
+
+          <form onsubmit="alert('Thank you! I will get back to you shortly.'); return false;">
+            <input type="text" name="name" placeholder="Your Name" required />
+            <input type="email" name="email" placeholder="Your Email" required />
+            <input type="text" name="country" placeholder="Country / Time Zone" />
+            <textarea name="message" placeholder="Tell me briefly about your bookkeeping needs..." required></textarea>
+            <button type="submit" class="btn-primary">Send Enquiry</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Vishal Bookkeeping Services. Built with ❤️ and hosted online.
+    <br />
+    Need changes in this website? Contact on WhatsApp and share this link.
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
